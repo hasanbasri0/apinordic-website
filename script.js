@@ -2,6 +2,46 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // Shared products and services navigation
+  const productNav = $('.nav nav');
+  if (productNav) {
+    const links = ['hunajamme.html', 'pesaosakkuus.html', 'mehilaispesat.html'].map(href => productNav.querySelector('a[href="' + href + '"]'));
+    if (links.every(Boolean)) {
+      const group = document.createElement('details');
+      group.className = 'products-nav';
+      group.innerHTML = '<summary><span data-fi="Tuotteet ja palvelut" data-en="Products &amp; Services">Tuotteet ja palvelut</span></summary><div class="products-nav-links"></div>';
+      links[0].before(group);
+      links.forEach(link => group.lastElementChild.append(link));
+      const current = location.pathname.split('/').pop();
+      links.forEach(link => {
+        if (link.getAttribute('href') === current) {
+          link.setAttribute('aria-current', 'page');
+          group.classList.add('active');
+        }
+      });
+      document.addEventListener('click', e => { if (!group.contains(e.target)) group.open = false; });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && group.open) { group.open = false; group.querySelector('summary').focus(); }
+      });
+      const style = document.createElement('style');
+      style.textContent = `
+        .products-nav{position:relative;font-size:12px;font-weight:600}
+        .products-nav summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;min-height:44px}
+        .products-nav summary::-webkit-details-marker{display:none}
+        .products-nav summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+        .products-nav[open] summary::after{transform:rotate(225deg);margin-top:3px}
+        .products-nav.active summary,.products-nav a[aria-current="page"]{color:var(--honey-deep,var(--gold))}
+        .products-nav-links{position:absolute;top:100%;left:0;min-width:210px;background:var(--cream,#fffdf8);border:1px solid rgba(23,53,45,.12);border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.1);padding:8px;z-index:25}
+        .products-nav-links a{display:block;color:inherit;text-decoration:none;padding:12px 14px;border-radius:4px}
+        .products-nav-links a:hover{background:rgba(174,139,66,.12)}
+        .products-nav summary:focus-visible,.products-nav-links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+        @media(min-width:901px) and (max-width:1180px){.products-nav{font-size:11px}}
+        @media(max-width:900px){.products-nav{width:100%}.products-nav-links{position:static;box-shadow:none;border:0;padding:0 0 0 12px;background:transparent}.products-nav-links a{padding:12px 8px}}
+      `;
+      document.head.append(style);
+    }
+  }
+
   // Mobile menu
   const menuBtn = $('.menu'), nav = $('.nav nav');
   if (menuBtn && nav) {
@@ -9,7 +49,7 @@
       const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open);
     });
-    $$('.nav nav > a').forEach(a => a.addEventListener('click', () => {
+    $('.nav nav a').forEach(a => a.addEventListener('click', () => {
       nav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
