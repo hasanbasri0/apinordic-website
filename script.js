@@ -59,7 +59,7 @@
       const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open);
     });
-    $('.nav nav a').forEach(a => a.addEventListener('click', () => {
+    $$('.nav nav a').forEach(a => a.addEventListener('click', () => {
       nav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
