@@ -19,6 +19,16 @@
           group.classList.add('active');
         }
       });
+      const desktopHover = window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+      group.addEventListener('pointerenter', e => {
+        if (desktopHover.matches && e.pointerType === 'mouse') group.open = true;
+      });
+      group.addEventListener('pointerleave', e => {
+        if (desktopHover.matches && e.pointerType === 'mouse' && !group.querySelector('.products-nav-links').contains(document.activeElement)) group.open = false;
+      });
+      group.querySelector('summary').addEventListener('click', e => {
+        if (desktopHover.matches && e.detail > 0) { e.preventDefault(); group.open = true; }
+      });
       document.addEventListener('click', e => { if (!group.contains(e.target)) group.open = false; });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && group.open) { group.open = false; group.querySelector('summary').focus(); }
