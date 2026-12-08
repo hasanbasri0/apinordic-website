@@ -52,6 +52,20 @@
     }
   }
 
+  // Extended bilingual navigation
+  if (productNav) {
+    const makeLink = ([href,fi,en]) => { const a=document.createElement('a');a.href=href;a.dataset.fi=fi;a.dataset.en=en;a.textContent=fi; if(location.pathname.split('/').pop()===href)a.setAttribute('aria-current','page');return a; };
+    const products=productNav.querySelector('.products-nav-links');
+    if(products) [['polytyspalvelut.html','Pölytyspalvelut','Pollination services'],['yrityksille.html','Yrityksille','For businesses'],['lahjat.html','Yrityslahjat','Corporate gifts']].forEach(x=>products.append(makeLink(x)));
+    const groups=[
+      ['Hunajatietoa','Honey knowledge',[['hunajatietoa.html','Hunajatietoa','Honey knowledge'],['jaljitettavyys.html','Hunajan jäljitettävyys','Traceability'],['ukk.html','UKK','FAQ']]],
+      ['Mehiläishoitajille','For beekeepers',[['mehilaishoitajille.html','Laskurit ja vuosikalenteri','Calculators and calendar'],['mehilaispaivakirja.html','Mehiläispäiväkirja','Apiary journal']]],
+      ['Asiointi','Customer services',[['asiakastili.html','Asiakastili (demo)','Customer account (demo)'],['kummipesa-demo.html','Oma kummipesä (demo)','My hive (demo)'],['toimitus.html','Toimitus ja nouto','Delivery and collection'],['saatavuus.html','Saatavuus','Availability']]]
+    ];
+    const anchor=productNav.querySelector('a[href="verkkokauppa.html"]');
+    if(anchor) groups.forEach(([fi,en,items])=>{const d=document.createElement('details');d.className='products-nav';const s=document.createElement('summary');const span=document.createElement('span');span.dataset.fi=fi;span.dataset.en=en;span.textContent=fi;s.append(span);const list=document.createElement('div');list.className='products-nav-links';items.forEach(x=>list.append(makeLink(x)));d.append(s,list);anchor.before(d);if(list.querySelector('[aria-current]'))d.classList.add('active');const hover=matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');d.addEventListener('pointerenter',e=>{if(hover.matches&&e.pointerType==='mouse')d.open=true});d.addEventListener('pointerleave',e=>{if(hover.matches&&e.pointerType==='mouse'&&!list.contains(document.activeElement))d.open=false});document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});});
+  }
+
   // Mobile menu
   const menuBtn = $('.menu'), nav = $('.nav nav');
   if (menuBtn && nav) {
