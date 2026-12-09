@@ -169,7 +169,7 @@
     const available = Object.values(products).filter(product => product.inStock !== false).length;
     return available === 0 ? 'none' : available === Object.keys(products).length ? 'all' : 'some';
   };
-  function updateStockCopy() {
+  function updateStockCopy() { return;
     const state = stockState();
     const messages = {
       none: [
@@ -214,7 +214,7 @@
       return result;
     } catch { return {}; }
   }
-  let cart = read();
+  let cart = {};
   function set(id, quantity) {
     if (!Object.hasOwn(products, id)) return;
     const count = Number(quantity);
@@ -236,7 +236,7 @@
   window.addEventListener('apinordic-cart', updateCartCount);
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
-      cart = read();
+      cart = {};
       window.dispatchEvent(new Event('apinordic-cart'));
     }
   });
@@ -246,3 +246,5 @@
   window.addEventListener('apinordic-cart', updateStockCopy);
   new MutationObserver(updateStockCopy).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+ document.querySelectorAll('.cart-link').forEach(el => el.remove());
