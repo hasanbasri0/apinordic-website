@@ -159,8 +159,8 @@
   const products = {
     '250': { price: 4.90, inStock: false, image: 'assets/honey-bottle.webp', fi: 'Hunaja 250 g, puristuspullo', en: 'Honey 250 g, squeeze bottle' },
     '500': { price: 8.90, inStock: false, image: 'assets/honey-jar.webp', fi: 'Hunaja 500 g, lasipurkki', en: 'Honey 500 g, glass jar' },
-    'comb': { price: 20, inStock: false, image: 'assets/hunajakenno.svg', fi: 'Hunajakenno / kg', en: 'Honeycomb / kg' },
-    'pollen': { price: 65, inStock: false, image: 'assets/siitepoly.svg', fi: 'Siitepöly 1 kg', en: 'Bee pollen 1 kg' },
+    'comb': { price: 20, inStock: false, image: 'assets/hunajakenno.png', fi: 'Hunajakenno / kg', en: 'Honeycomb / kg' },
+    'pollen': { price: 65, inStock: false, image: 'assets/siitepoly.png', fi: 'Siitepöly 1 kg', en: 'Bee pollen 1 kg' },
     'duo': { price: 15.90, inStock: false, image: 'assets/honey-duo.webp', fi: 'Hunajalahja 2 × 500 g', en: 'Honey gift set 2 × 500 g' }
   };
 
