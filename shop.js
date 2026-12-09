@@ -35,8 +35,8 @@
       card.querySelector('[data-price]').textContent = C.money(product.price);
       const button = card.querySelector('[data-add]');
       button.disabled = soldOut;
-      button.dataset.fi = soldOut ? (upcoming ? 'Tulossa' : 'Loppuunmyyty') : 'Lisää tilauspyyntöön';
-      button.dataset.en = soldOut ? (upcoming ? 'Coming soon' : 'Sold out') : 'Add to request';
+      button.dataset.fi = soldOut ? (upcoming ? 'Loppuunmyyty' : 'Loppuunmyyty') : 'Lisää tilauspyyntöön';
+      button.dataset.en = soldOut ? (upcoming ? 'Sold out' : 'Sold out') : 'Add to request';
       button.textContent = C.text(button.dataset.fi, button.dataset.en);
       card.querySelector('.qty').hidden = soldOut;
       card.querySelectorAll('.qty input, .qty button').forEach(control => { control.disabled = soldOut; });
