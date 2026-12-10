@@ -402,3 +402,11 @@ footer .social-links .instagram-icon{display:inline-flex;align-items:center;just
 footer .social-links .instagram-icon:hover{background:#ffffff12;color:#e6c88f;border-color:#e6c88f}
 footer .instagram-icon svg{display:block;flex-shrink:0}
 @media(max-width:600px){#yhteys{gap:30px}#yhteys .contact-details{gap:20px}}
+
+/* Home accessibility: WCAG AA text contrast, Nordic palette retained */
+#hunaja,#yhteys{color:var(--ink)}
+#hunaja .eyebrow,#yhteys .eyebrow{color:#795019}
+#tarina{color:#fffdf8}
+#tarina h2,#tarina .eyebrow{color:#e6c88f}
+#tarina .button{color:#fffdf8;border-color:#e6c88f}
+#tarina .button:hover,#tarina .button:focus-visible{color:#fffdf8;background:#143a2f;border-color:#e6c88f}
