@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://hasanbasri0.github.io/apinordic-website/sitemap.xml
+Sitemap: https://apinordic.com/sitemap.xml
