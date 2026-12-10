@@ -410,3 +410,8 @@ footer .instagram-icon svg{display:block;flex-shrink:0}
 #tarina h2,#tarina .eyebrow{color:#e6c88f}
 #tarina .button{color:#fffdf8;border-color:#e6c88f}
 #tarina .button:hover,#tarina .button:focus-visible{color:#fffdf8;background:#143a2f;border-color:#e6c88f}
+
+/* Accessible language switch */
+.lang button{color:#1F4D3F}
+.lang button.active,.lang button[aria-pressed="true"]{color:#795019;text-decoration:underline;text-underline-offset:3px}
+.lang button:focus-visible{outline-color:#795019}
