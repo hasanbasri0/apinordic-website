@@ -31,6 +31,9 @@
 .contact-details-card a{color:#153b30;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .contact-social-list{display:flex;flex-wrap:wrap;gap:12px 24px}
 .contact-overview .contact-tagline{font-size:14px!important;margin-top:20px}
+
+/* Compact page layout */
+.contact-page{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(24px,4vw,56px);max-width:1200px;margin:auto;padding:36px 28px 40px;min-height:0}.contact-page .contact-overview{padding:0;margin:0;width:100%;justify-content:flex-start}.contact-page .contact-overview h1{font-size:clamp(40px,5vw,64px);margin-bottom:16px}.contact-page .contact-details-card{padding:22px;margin-top:16px}.contact-page .contact-form-section{padding:24px;margin:0;max-width:none;min-width:0;background:#fffdf8;border:1px solid #d9d4c6;border-radius:12px;scroll-margin-top:100px}.contact-page .contact-form-section h2{font-size:34px;margin:0 0 14px}.contact-page .contact-form-section form{gap:14px}.contact-page .contact-form-section label{gap:6px}.contact-page .contact-form-section form p{margin:0}.contact-page .contact-form-section textarea{resize:vertical}@media(max-width:760px){.contact-page{grid-template-columns:1fr;padding:24px 20px 30px;gap:22px}.contact-page .contact-form-section{padding:20px}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content" data-fi="Siirry sisältöön" data-en="Skip to content">Siirry sisältöön</a>
@@ -52,7 +55,7 @@
 </nav>
 <div class="search-panel"><div><input id="site-search" type="search" placeholder="Hae sivulta…" data-placeholder-fi="Hae sivulta…" data-placeholder-en="Search this page…"><button class="search-close" aria-label="Sulje">×</button><p id="search-status"></p></div></div>
 </header>
-<main id="main-content" class="subpage">
+<main id="main-content" class="subpage contact-page">
 <section class="page-hero contact-overview">
 <p class="eyebrow" data-fi="APINORDIC · YHTEYSTIEDOT" data-en="APINORDIC · CONTACT">APINORDIC · YHTEYSTIEDOT</p>
 <h1 data-fi="Ota yhteyttä" data-en="Get in touch">Ota yhteyttä</h1>
