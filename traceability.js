@@ -10,6 +10,7 @@
   function render() {
     result.replaceChildren();
     if (state === 'idle') return;
+    if (state === 'planned') { result.textContent = t('Erä L270701: suunniteltu satokausi 07/2027. Vahvistetut erätiedot julkaistaan sadonkorjuun ja pakkaamisen jälkeen.','Batch L270701: planned harvest 07/2027. Verified batch details will be published after harvest and packing.'); return; }
     if (state === 'loading') { result.textContent = t('Haetaan erätietoja…','Loading batch records…'); return; }
     if (state === 'error') { result.textContent = t('Erätietoja ei voitu ladata. Yritä uudelleen tai ota yhteyttä.','Could not load batch records. Try again or contact us.'); return; }
     if (state === 'missing') { result.textContent = records.length === 0 ? t('Erätietoja ei ole vielä julkaistu. Kysy lisätietoja.','No batch records have been published yet. Contact us for details.') : t('Julkaistua erää ei löytynyt. Tarkista eränumero tai ota yhteyttä.','No published batch found. Check the batch number or contact us.'); return; }
@@ -52,8 +53,13 @@
       }
       if (current !== request) return;
       match = records.find(row => normalize(row.id) === id);
-      state = match ? 'found' : 'missing';
+      state = match ? 'found' : id === 'L270701' ? 'planned' : 'missing';
     } catch { if (current !== request) return; state = 'error'; }
     render();
   });
+  const linkedId = new URLSearchParams(window.location.search).get('era');
+  if (linkedId && /^L[A-Z0-9-]{1,39}$|^TEST001$/i.test(linkedId)) {
+    input.value = normalize(linkedId);
+    form.dispatchEvent(new Event('submit', {cancelable:true}));
+  }
 })();
