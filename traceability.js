@@ -13,8 +13,14 @@
     if (state === 'loading') { result.textContent = t('Haetaan erätietoja…','Loading batch records…'); return; }
     if (state === 'error') { result.textContent = t('Erätietoja ei voitu ladata. Yritä uudelleen tai ota yhteyttä.','Could not load batch records. Try again or contact us.'); return; }
     if (state === 'missing') { result.textContent = records.length === 0 ? t('Erätietoja ei ole vielä julkaistu. Kysy lisätietoja.','No batch records have been published yet. Contact us for details.') : t('Julkaistua erää ei löytynyt. Tarkista eränumero tai ota yhteyttä.','No published batch found. Check the batch number or contact us.'); return; }
+    if (match.id === 'TEST001') {
+      const notice = document.createElement('p');
+      notice.textContent = t('TESTIERÄ – Ei myyntiin. Kaikki tiedot ovat kuvitteellisia.','TEST BATCH – Not for sale. All details are fictional.');
+      notice.style.fontWeight = 'bold';
+      result.append(notice);
+    }
     const dl = document.createElement('dl');
-    for (const [key, fi, en] of [['id','Eränumero','Batch number'],['origin','Alkuperäalue','Origin region'],['harvest','Satokausi','Harvest season'],['packed','Pakkauspäivä','Packing date'],['type','Hunajan tyyppi','Honey type']]) {
+    for (const [key, fi, en] of [['id','Eränumero','Batch number'],['origin','Alkuperäalue','Origin region'],['harvest','Satokausi','Harvest season'],['packed','Pakkauspäivä','Packing date'],['type','Hunajan tyyppi','Honey type'],['bestBefore','Parasta ennen','Best before']]) {
       const raw = match[key];
       const value = typeof raw === 'object' && raw !== null ? raw[lang()] : raw;
       if (typeof value !== 'string' || !value.trim()) continue;
@@ -32,6 +38,10 @@
     const current = ++request;
     state = 'loading'; render();
     try {
+      if (id === 'TEST001') {
+        match = {id:'TEST001',origin:{fi:'Suomi, Turku (esimerkki)',en:'Finland, Turku (example)'},harvest:'07/2027',packed:'2027-07-31',type:{fi:'Hunaja – testierä, 500 g',en:'Honey – test batch, 500 g'},bestBefore:{fi:'07/2029 loppua',en:'End of 07/2029'}};
+        state = 'found'; render(); return;
+      }
       if (!records) {
         const response = await fetch('batches.json',{cache:'no-cache'});
         if (!response.ok) throw new Error('HTTP '+response.status);
