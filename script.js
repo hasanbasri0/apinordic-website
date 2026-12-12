@@ -5,7 +5,7 @@
   // Shared products and services navigation
   const productNav = $('.nav nav');
   if (productNav) {
-    const links = ['hunajamme.html', 'pesaosakkuus.html', 'mehilaispesat.html'].map(href => productNav.querySelector('a[href="' + href + '"]'));
+    const links = ['hunajamme.html', 'pesaosakkuus.html'].map(href => productNav.querySelector('a[href="' + href + '"]'));
     if (links.every(Boolean)) {
       const group = document.createElement('details');
       group.className = 'products-nav';
