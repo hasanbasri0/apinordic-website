@@ -40,10 +40,10 @@
         .products-nav summary::-webkit-details-marker{display:none}
         .products-nav summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
         .products-nav[open] summary::after{transform:rotate(225deg);margin-top:3px}
-        .products-nav.active summary,.products-nav a[aria-current="page"]{color:var(--honey-deep,var(--gold))}
-        .products-nav-links{position:absolute;top:100%;left:0;min-width:210px;background:var(--cream,#fffdf8);border:1px solid rgba(23,53,45,.12);border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.1);padding:8px;z-index:25}
+        .products-nav.active summary,.products-nav a[aria-current="page"]{color:#f5cf65}
+        .products-nav-links{position:absolute;top:100%;left:0;min-width:210px;background:#082c20;color:#fffdf5;border:1px solid #456353;border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.1);padding:8px;z-index:25}
         .products-nav-links a{display:block;color:inherit;text-decoration:none;padding:12px 14px;border-radius:4px}
-        .products-nav-links a:hover{background:rgba(174,139,66,.12)}
+        .products-nav-links a:hover{background:#244b39;color:#fffdf5}
         .products-nav summary:focus-visible,.products-nav-links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
         @media(min-width:901px) and (max-width:1180px){.products-nav{font-size:11px}}
         @media(max-width:900px){.products-nav{width:100%}.products-nav-links{position:static;box-shadow:none;border:0;padding:0 0 0 12px;background:transparent}.products-nav-links a{padding:12px 8px}}
@@ -54,7 +54,7 @@
 
   // Extended bilingual navigation
   if (productNav) {
-    const makeLink = ([href,fi,en]) => { const a=document.createElement('a');a.href=href;a.dataset.fi=fi;a.dataset.en=en;a.textContent=fi; if(location.pathname.split('/').pop()===href)a.setAttribute('aria-current','page');return a; };
+    const makeLink = ([href,fi,en]) => { const a=document.createElement('a');a.href=href;a.dataset.fi=fi;a.dataset.en=en;a.textContent=fi; if(location.pathname.split('/').pop().replace(/\.html$/,'')===href.replace(/\.html$/,''))a.setAttribute('aria-current','page');return a; };
     const products=productNav.querySelector('.products-nav-links');
     if(products) [['polytyspalvelut.html','Pölytyspalvelut','Pollination services'],['yrityksille.html','Yrityksille','For businesses']].forEach(x=>products.append(makeLink(x)));
     const groups=[
