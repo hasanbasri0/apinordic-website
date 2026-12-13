@@ -434,3 +434,12 @@ footer .instagram-icon svg{display:block;flex-shrink:0}
 @media(min-width:901px) and (max-width:1180px){.nav .brand img{width:115px;height:72px}}
 @media(max-width:900px){.nav{height:80px}.nav .brand img{width:124px;height:68px}.nav nav{top:80px;background:#082c20;color:#fffdf5;max-height:calc(100dvh - 80px)}.home-page .hero{grid-template-columns:1fr;min-height:480px}}
 @media(max-width:600px){.home-page .hero{background-position:65% center;min-height:460px;background-image:linear-gradient(90deg,rgba(5,29,17,.88),rgba(5,29,17,.65)),url('assets/luonto-mehilainen.webp')}}
+
+/* Shared dark header accessibility */
+html{scroll-padding-top:116px}
+.nav .search-panel{top:100%;color:var(--ink)}
+.nav .search-panel p{color:#53635a}
+.nav .products-nav summary:focus-visible,.nav .products-nav-links a:focus-visible,.nav nav>a:focus-visible{outline:2px solid #f5cf65;outline-offset:3px}
+.nav .products-nav-links a[aria-current="page"]{color:#f5cf65}
+footer .footer-links a{text-underline-offset:4px;line-height:1.6}
+@media(max-width:900px){html{scroll-padding-top:92px}.nav nav{padding:16px 6vw;overscroll-behavior:contain}.nav .products-nav-links{border-left:1px solid #456353}.nav .lang{margin-left:0}}
