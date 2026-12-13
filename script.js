@@ -162,7 +162,7 @@
     '500': { price: 8.90, inStock: false, image: 'assets/honey-500g.png', fi: 'Hunaja 500 g, lasipurkki', en: 'Honey 500 g, glass jar' },
     'comb': { price: 20, inStock: false, image: 'assets/hunajakenno.png', fi: 'Kennohunaja / kg', en: 'Honeycomb / kg' },
     'pollen': { price: 65, inStock: false, image: 'assets/siitepoly.png', fi: 'Siitepöly 1 kg', en: 'Bee pollen 1 kg' },
-    'duo': { price: 15.90, inStock: false, image: 'assets/honey-duo.webp', fi: 'Hunajalahja 2 × 500 g', en: 'Honey gift set 2 × 500 g' }
+    'duo': { price: 15.90, inStock: false, image: 'assets/honey-duo.png', fi: 'Hunajalahja 2 × 500 g', en: 'Honey gift set 2 × 500 g' }
   };
 
   // Change only products[id].inStock above: true = available, false = sold out.
