@@ -5,8 +5,9 @@
   // Shared products and services navigation
   const productNav = $('.nav nav');
   if (productNav) {
-    const links = ['hunajamme.html', 'pesaosakkuus.html'].map(href => productNav.querySelector('a[href="' + href + '"]'));
-    if (links.every(Boolean)) {
+    productNav.querySelector('a[href="hunajamme.html"]')?.remove();
+    const links = ['pesaosakkuus.html'].map(href => productNav.querySelector('a[href="' + href + '"]'));
+    if (links.length && links.every(Boolean)) {
       const group = document.createElement('details');
       group.className = 'products-nav';
       group.innerHTML = '<summary><span data-fi="Tuotteet ja palvelut" data-en="Products &amp; Services">Tuotteet ja palvelut</span></summary><div class="products-nav-links"></div>';
