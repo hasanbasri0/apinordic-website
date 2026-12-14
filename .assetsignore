@@ -1,0 +1,15 @@
+# Repository and development files (not public website assets)
+.git/
+.github/
+.wrangler/
+node_modules/
+**/.DS_Store
+.env*
+**/.env*
+.dev.vars*
+**/.dev.vars*
+README.md
+BATCHES.md
+wrangler.jsonc
+wrangler.json
+wrangler.toml
