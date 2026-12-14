@@ -13,9 +13,9 @@
       group.innerHTML = '<summary><span data-fi="Tuotteet ja palvelut" data-en="Products &amp; Services">Tuotteet ja palvelut</span></summary><div class="products-nav-links"></div>';
       links[0].before(group);
       links.forEach(link => group.lastElementChild.append(link));
-      const current = location.pathname.split('/').pop();
+      const current = location.pathname.split('/').pop().replace(/\.html$/, '');
       links.forEach(link => {
-        if (link.getAttribute('href') === current) {
+        if (link.getAttribute('href').replace(/\.html$/, '') === current) {
           link.setAttribute('aria-current', 'page');
           group.classList.add('active');
         }
