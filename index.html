@@ -66,6 +66,12 @@
 .home-page{--home-hero-image:url('assets/hero-desktop.webp')}
 @media(max-width:1024px){.home-page{--home-hero-image:url('assets/hero-tablet.webp')}}
 @media(max-width:600px){.home-page{--home-hero-image:url('assets/hero-mobile.webp')}}
+/* Keep the mobile artwork in normal flow, below all hero text and actions. */
+@media(max-width:600px){
+  .home-page .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:36px 22px 0;gap:24px;background:#faf4e5}
+  .home-page .hero-copy{position:relative;max-width:100%;width:100%}
+  .home-page .hero::after{content:"";display:block;position:static;inset:auto;flex:none;width:calc(100% + 44px);height:auto;margin:0 -22px;aspect-ratio:16/10;background:var(--home-hero-image) right center/cover no-repeat;pointer-events:none}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content" data-fi="Siirry sisältöön" data-en="Skip to content">Siirry sisältöön</a>
