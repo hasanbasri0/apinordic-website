@@ -45,3 +45,9 @@
   .traceability-page .traceability-art{max-width:150px;margin:12px 0}
   .traceability-page #batch button{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Preserve the entire product within the shared landscape image frame. */
+.knowledge-page .hk-card>img.hk-product-art{object-fit:contain;background:#f4eadb;aspect-ratio:16/10;width:100%;height:auto;max-height:none}
+@media screen{html:has(body.knowledge-page){scroll-padding-top:120px}.knowledge-page .hk-library,.knowledge-page [id]{scroll-margin-top:16px}}
+@media screen and (max-width:900px){html:has(body.knowledge-page){scroll-padding-top:96px}}
+@media print{.knowledge-page .hk-card>img.hk-product-art{width:28%;height:auto;aspect-ratio:16/10;object-fit:contain}}
