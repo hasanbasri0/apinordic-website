@@ -10,12 +10,20 @@
     if (links.length && links.every(Boolean)) {
       const group = document.createElement('details');
       group.className = 'products-nav';
-      group.innerHTML = '<summary><span data-fi="Tuotteet ja palvelut" data-en="Products &amp; Services">Tuotteet ja palvelut</span></summary><div class="products-nav-links"></div>';
+      const summary = document.createElement('summary');
+      const label = document.createElement('span');
+      label.dataset.fi = 'Tuotteet ja palvelut';
+      label.dataset.en = 'Products & Services';
+      label.textContent = label.dataset.fi;
+      summary.append(label);
+      const navLinks = document.createElement('div');
+      navLinks.className = 'products-nav-links';
+      group.append(summary, navLinks);
       links[0].before(group);
       links.forEach(link => group.lastElementChild.append(link));
-      const current = location.pathname.split('/').pop();
+      const current = location.pathname.split('/').pop().replace(/\.html$/, '');
       links.forEach(link => {
-        if (link.getAttribute('href') === current) {
+        if (link.getAttribute('href').replace(/\.html$/, '') === current) {
           link.setAttribute('aria-current', 'page');
           group.classList.add('active');
         }
@@ -170,36 +178,6 @@
     const available = Object.values(products).filter(product => product.inStock !== false).length;
     return available === 0 ? 'none' : available === Object.keys(products).length ? 'all' : 'some';
   };
-  function updateStockCopy() { return;
-    const state = stockState();
-    const messages = {
-      none: [
-        'Hunaja on tällä hetkellä loppu. Kysy seuraavasta erästä yhteydenottolomakkeella. Ajankohta vahvistetaan erikseen.',
-        'All honey is currently sold out. Use the contact form to enquire about the next batch. Timing will be confirmed separately.'
-      ],
-      some: [
-        'Osa hunajatuotteista on saatavilla. Lisää saatavilla olevat tuotteet tilauspyyntöön. Loppuneista tuotteista voit kysyä seuraavaa erää.',
-        'Some honey products are available. Add available products to your request. For sold-out products, enquire about the next batch.'
-      ],
-      all: [
-        'Kaikki hunajatuotteemme ovat saatavilla. Valitse tuotteet ja lähetä sitoumukseton tilauspyyntö.',
-        'All honey products are available. Choose your products and send a non-binding order request.'
-      ]
-    };
-    const tails = {
-      notice: [' Tilauspyyntö ei ole varaus. Maksamisesta sovitaan erikseen.', ' A request is not a reservation. Payment is agreed separately.'],
-      intro: ['', ''],
-      terms: [' Vahvistamme saatavuuden ja toimitusajan ennen kauppaa. Tilauspyyntö ei ole varaus.', ' We confirm availability and delivery before purchase. A request is not a reservation.'],
-      contact: [' Nouto Turussa on maksuton ja sovitaan erikseen.', ' Collection in Turku is free and by appointment.']
-    };
-    document.querySelectorAll('[data-stock-copy]').forEach(node => {
-      const tail = tails[node.dataset.stockCopy] || ['', ''];
-      node.dataset.fi = messages[state][0] + tail[0];
-      node.dataset.en = messages[state][1] + tail[1];
-      node.textContent = text(node.dataset.fi, node.dataset.en);
-    });
-  }
-
   const key = 'apinordic-cart';
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'fi';
   const text = (fi, en) => language() === 'fi' ? fi : en;
@@ -243,9 +221,6 @@
   });
   new MutationObserver(updateCartCount).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   updateCartCount();
-  updateStockCopy();
-  window.addEventListener('apinordic-cart', updateStockCopy);
-  new MutationObserver(updateStockCopy).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
  document.querySelectorAll('.cart-link').forEach(el => el.remove());

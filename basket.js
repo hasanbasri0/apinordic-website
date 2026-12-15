@@ -39,7 +39,7 @@
         image.src = product.image;
         image.alt = '';
         const name = element('a', product[C.language()]);
-        name.href = 'verkkokauppa.html#hunaja-' + id;
+        name.href = ({'250':'hunaja-250.html','500':'hunaja-500.html','duo':'hunaja-duo.html','comb':'hunajakenno.html','pollen':'siitepoly.html'})[id] || 'verkkokauppa.html';
         const remove = element('button', C.text('Poista', 'Remove'), 'link-btn');
         remove.type = 'button';
         remove.dataset.focusId = id + '-remove';
