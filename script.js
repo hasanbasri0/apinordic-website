@@ -10,7 +10,15 @@
     if (links.length && links.every(Boolean)) {
       const group = document.createElement('details');
       group.className = 'products-nav';
-      group.innerHTML = '<summary><span data-fi="Tuotteet ja palvelut" data-en="Products &amp; Services">Tuotteet ja palvelut</span></summary><div class="products-nav-links"></div>';
+      const summary = document.createElement('summary');
+      const label = document.createElement('span');
+      label.dataset.fi = 'Tuotteet ja palvelut';
+      label.dataset.en = 'Products & Services';
+      label.textContent = label.dataset.fi;
+      summary.append(label);
+      const navLinks = document.createElement('div');
+      navLinks.className = 'products-nav-links';
+      group.append(summary, navLinks);
       links[0].before(group);
       links.forEach(link => group.lastElementChild.append(link));
       const current = location.pathname.split('/').pop().replace(/\.html$/, '');
