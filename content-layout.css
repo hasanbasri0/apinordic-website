@@ -1,0 +1,47 @@
+/* Scoped layout and print improvements for knowledge and traceability. */
+.content-layout .skip-link:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;top:0;left:0}
+.content-layout .skip-link:focus-visible{position:fixed;top:12px;left:12px;width:auto;height:auto;clip-path:none;outline:3px solid #9a773c}
+.content-layout .nav{background:#082c20;color:#fffdf5}
+.content-layout footer{background:#082c20;color:#fffdf5}
+.content-layout footer a,.content-layout footer .social-links .instagram-icon{color:#fffdf5}
+.knowledge-page .hk-card>img,.knowledge-page .hk-card>.hk-card-art{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;flex:none;border-radius:0}
+.knowledge-page .hk-card-body{min-width:0}
+.knowledge-page .hk-index,.knowledge-page .hk-kicker{color:#795923}
+.knowledge-page .hk-bottom,.knowledge-page .hk-bottom h2,.knowledge-page .hk-bottom p,.knowledge-page .hk-bottom a{color:#fffdf5}
+.traceability-page #batch{padding:18px;background:#faf7ef;border:1px solid #c7ab73;border-radius:8px;max-width:100%}
+.traceability-page #batch label{font-weight:600;color:#213b31}
+.traceability-page #batch input{flex:1 1 180px;min-height:44px;background:white;color:#213b31}
+.traceability-page #batch button{min-height:44px;background:#082c20;color:#fffdf5}
+.traceability-page .traceability-art{margin:20px 0;max-width:260px}
+.traceability-page .traceability-art img{display:block;width:100%;height:auto;border-radius:8px}
+.traceability-page .traceability-art figcaption{font-size:12px;color:#53635a;margin-top:6px}
+.traceability-page main#main-content>.section+ .section{padding-top:12px}
+@media(max-width:600px){.traceability-page #batch button{width:100%}.traceability-page .traceability-art{max-width:220px}}
+@media print{
+  .content-layout{background:white!important;color:#213b31!important}
+  .content-layout .nav{position:static!important;height:auto!important;min-height:0;padding:8px 12px!important;display:flex!important;box-shadow:none;backdrop-filter:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .content-layout .nav .brand img{width:110px;height:auto}
+  .content-layout .nav nav,.content-layout .menu,.content-layout .search-panel,.content-layout .cart-link,.content-layout .skip-link{display:none!important}
+  .content-layout main{margin:0!important;padding:0!important}
+  .content-layout footer{position:static!important;padding:12px!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .knowledge-page .hk-hero{min-height:0;grid-template-columns:1fr 1fr;break-inside:avoid}
+  .knowledge-page .hk-intro{padding:18px}
+  .knowledge-page .hk h1{font-size:32pt}
+  .knowledge-page .hk-hero img{height:150px;object-fit:cover}
+  .knowledge-page .hk-wrap{padding:0 12px}
+  .knowledge-page .hk-library{padding:16px 0}
+  .knowledge-page .hk-heading,.knowledge-page .hk-filters{break-inside:avoid}
+  .knowledge-page .hk-grid{display:block}
+  .knowledge-page .hk-card:not([hidden]){display:flex;flex-direction:row;break-inside:avoid;page-break-inside:avoid;margin:0 0 10px;box-shadow:none;transform:none}
+  .knowledge-page .hk-card>img,.knowledge-page .hk-card>.hk-card-art{width:28%;height:auto;aspect-ratio:16/10;align-self:flex-start}
+  .knowledge-page .hk-card-body{padding:10px}
+  .knowledge-page .hk-card h2{font-size:17pt}
+  .knowledge-page .hk-card p{margin-bottom:6px}
+  .knowledge-page .hk-bottom{background:white!important;color:#213b31!important;break-inside:avoid}
+  .knowledge-page .hk-bottom h2,.knowledge-page .hk-bottom p,.knowledge-page .hk-bottom a{color:#213b31!important}
+  .knowledge-page .hk-everyday{break-inside:avoid}
+  .traceability-page main#main-content>.section{padding:16px 12px}
+  .traceability-page #batch,.traceability-page .traceability-art{break-inside:avoid}
+  .traceability-page .traceability-art{max-width:150px;margin:12px 0}
+  .traceability-page #batch button{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
